@@ -1,0 +1,103 @@
+@prefix ex:   <http://example.org/daeJangGeumDrama#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+
+########## 인물 ##########
+
+ex:JangGeum
+    rdf:type foaf:Person ;
+    foaf:name "장금" ;
+    ex:role ex:KitchenLady ;
+    ex:laterRole ex:Physician ;
+    ex:rival ex:GeumYoung ;
+    ex:mentor ex:HanSanggung , ex:JangDeok ;
+    ex:serves ex:JoseonKing .
+
+ex:HanSanggung
+    rdf:type foaf:Person ;
+    foaf:name "한상궁" ;
+    ex:role ex:HeadKitchenLady ;
+    ex:mentorOf ex:JangGeum .
+
+ex:JeongSanggung
+    rdf:type foaf:Person ;
+    foaf:name "정상궁" ;
+    ex:role ex:RoyalKitchenLady ;
+    ex:allyOf ex:JangGeum .
+
+ex:ChoiSanggung
+    rdf:type foaf:Person ;
+    foaf:name "최상궁" ;
+    ex:role ex:HeadKitchenLady ;
+    ex:antagonistOf ex:JangGeum .
+
+ex:GeumYoung
+    rdf:type foaf:Person ;
+    foaf:name "금영" ;
+    ex:role ex:KitchenLady ;
+    ex:rivalOf ex:JangGeum ;
+    ex:trainedBy ex:ChoiSanggung .
+
+ex:JoseonKing
+    rdf:type foaf:Person ;
+    foaf:name "조선의 왕" .
+
+ex:JangDeok
+    rdf:type foaf:Person ;
+    foaf:name "장덕" ;
+    ex:role ex:Physician ;
+    ex:mentorOf ex:JangGeum .
+
+########## 직책 ##########
+
+ex:KitchenLady rdf:type ex:Occupation .
+ex:SeniorKitchenLady rdf:type ex:Occupation .
+ex:HeadKitchenLady rdf:type ex:Occupation .
+ex:Physician rdf:type ex:Occupation .
+
+########## 사건 ##########
+
+ex:Event_EnterPalace
+    rdf:type ex:Event ;
+    ex:eventName "장금의 입궁" ;
+    ex:involves ex:JangGeum ;
+    ex:period ex:JoseonDynasty .
+
+ex:Event_Mentorship
+    rdf:type ex:Event ;
+    ex:eventName "한상궁의 가르침" ;
+    ex:involves ex:JangGeum , ex:HanSanggung .
+
+ex:Event_PoliticalPlot
+    rdf:type ex:Event ;
+    ex:eventName "궁중 음모" ;
+    ex:involves ex:ChoiSanggung , ex:GeumYoung ;
+    ex:conflictsWith ex:JangGeum .
+
+ex:Event_Exile
+    rdf:type ex:Event ;
+    ex:eventName "장금의 유배" ;
+    ex:involves ex:JangGeum ;
+    ex:causedBy ex:ChoiSanggung .
+
+ex:Event_MedicalTraining
+    rdf:type ex:Event ;
+    ex:eventName "의녀 수련" ;
+    ex:involves ex:JangGeum ;
+    ex:leadsTo ex:Physician .
+
+ex:Event_RoyalTreatment
+    rdf:type ex:Event ;
+    ex:eventName "왕의 병 치료" ;
+    ex:involves ex:JangGeum , ex:JoseonKing ;
+    ex:resultsIn ex:RoyalRecognition .
+
+ex:RoyalRecognition
+    rdf:type ex:Outcome ;
+    ex:outcomeName "대장금 임명" .
+
+########## 배경 ##########
+
+ex:JoseonDynasty
+    rdf:type ex:HistoricalEra ;
+    ex:eraName "조선시대" .
